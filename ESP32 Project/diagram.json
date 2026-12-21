@@ -1,0 +1,401 @@
+{
+    "version": 1,
+    "author": "Norbek",
+    "editor": "wokwi",
+    "parts": [
+        {
+            "type": "board-esp32-devkit-c-v4",
+            "id": "esp",
+            "top": -9.6,
+            "left": -52.76,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-gas-sensor",
+            "id": "gas1",
+            "top": -138.4,
+            "left": -16.3,
+            "rotate": 90,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-hc-sr04",
+            "id": "ultrasonic1",
+            "top": -84.9,
+            "left": 159.1,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-buzzer",
+            "id": "bz1",
+            "top": -84,
+            "left": -257.4,
+            "attrs": {
+                "volume": "0.1"
+            }
+        },
+        {
+            "type": "wokwi-dht22",
+            "id": "dht1",
+            "top": 173.1,
+            "left": -235.8,
+            "attrs": {}
+        },
+        {
+            "type": "board-mfrc522",
+            "id": "rfid1",
+            "top": 342.95,
+            "left": -15.76,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-servo",
+            "id": "servo1",
+            "top": 122.8,
+            "left": 201.6,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-led",
+            "id": "led1",
+            "top": -42,
+            "left": -322.6,
+            "attrs": {
+                "color": "red"
+            }
+        },
+        {
+            "type": "board-ssd1306",
+            "id": "oled1",
+            "top": 204.74,
+            "left": -402.97,
+            "attrs": {
+                "i2cAddress": "0x3c"
+            }
+        },
+        {
+            "type": "wokwi-pir-motion-sensor",
+            "id": "pir1",
+            "top": -149.6,
+            "left": -170.58,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r1",
+            "top": 61.55,
+            "left": -316.8,
+            "rotate": 270,
+            "attrs": {
+                "value": "220"
+            }
+        }
+    ],
+    "connections": [
+        [
+            "esp:TX",
+            "$serialMonitor:RX",
+            "",
+            []
+        ],
+        [
+            "esp:RX",
+            "$serialMonitor:TX",
+            "",
+            []
+        ],
+        [
+            "esp:GND.2",
+            "servo1:GND",
+            "black",
+            [
+                "v0",
+                "h62.44",
+                "v144"
+            ]
+        ],
+        [
+            "servo1:V+",
+            "esp:5V",
+            "blue",
+            [
+                "h-38.4",
+                "v67.3",
+                "h-182.4",
+                "v-48"
+            ]
+        ],
+        [
+            "servo1:PWM",
+            "esp:13",
+            "red",
+            [
+                "h-86.4",
+                "v-95.8"
+            ]
+        ],
+        [
+            "pir1:OUT",
+            "esp:14",
+            "#8f4814",
+            [
+                "v124.8",
+                "h211.06",
+                "v-38.4"
+            ]
+        ],
+        [
+            "pir1:GND",
+            "esp:GND.2",
+            "black",
+            [
+                "v0"
+            ]
+        ],
+        [
+            "pir1:VCC",
+            "esp:5V",
+            "blue",
+            [
+                "v0"
+            ]
+        ],
+        [
+            "esp:GND.2",
+            "gas1:GND",
+            "black",
+            [
+                "v0"
+            ]
+        ],
+        [
+            "gas1:VCC",
+            "esp:5V",
+            "blue",
+            [
+                "v9.6",
+                "h-114.3",
+                "v211.2"
+            ]
+        ],
+        [
+            "gas1:AOUT",
+            "esp:34",
+            "green",
+            [
+                "v19.2",
+                "h-134.4",
+                "v67.2"
+            ]
+        ],
+        [
+            "ultrasonic1:VCC",
+            "esp:5V",
+            "blue",
+            [
+                "v76.8",
+                "h-297.6",
+                "v19.2"
+            ]
+        ],
+        [
+            "ultrasonic1:TRIG",
+            "esp:16",
+            "gray",
+            [
+                "v0"
+            ]
+        ],
+        [
+            "ultrasonic1:ECHO",
+            "esp:17",
+            "gray",
+            [
+                "v0"
+            ]
+        ],
+        [
+            "ultrasonic1:GND",
+            "esp:GND.2",
+            "black",
+            [
+                "v0"
+            ]
+        ],
+        [
+            "bz1:1",
+            "esp:GND.2",
+            "black",
+            [
+                "v0"
+            ]
+        ],
+        [
+            "bz1:2",
+            "esp:4",
+            "white",
+            [
+                "v0"
+            ]
+        ],
+        [
+            "r1:2",
+            "led1:A",
+            "violet",
+            [
+                "h-10.45",
+                "v-37.75"
+            ]
+        ],
+        [
+            "r1:1",
+            "esp:32",
+            "violet",
+            [
+                "h-0.85",
+                "v57.05"
+            ]
+        ],
+        [
+            "led1:C",
+            "esp:GND.2",
+            "black",
+            [
+                "v0"
+            ]
+        ],
+        [
+            "dht1:GND",
+            "esp:GND.1",
+            "black",
+            [
+                "v28.8",
+                "h86.4",
+                "v-172.8",
+                "h48"
+            ]
+        ],
+        [
+            "dht1:VCC",
+            "esp:3V3",
+            "gold",
+            [
+                "v96",
+                "h67.2",
+                "v-192"
+            ]
+        ],
+        [
+            "dht1:SDA",
+            "esp:27",
+            "limegreen",
+            [
+                "v28.8",
+                "h268.9"
+            ]
+        ],
+        [
+            "rfid1:3.3V",
+            "esp:3V3",
+            "gold",
+            [
+                "h-76.8",
+                "v-364.8"
+            ]
+        ],
+        [
+            "rfid1:GND",
+            "esp:GND.1",
+            "black",
+            [
+                "h-67.2",
+                "v-220.8"
+            ]
+        ],
+        [
+            "rfid1:SCK",
+            "esp:18",
+            "orange",
+            [
+                "h-38.4",
+                "v-172.8",
+                "h115.2",
+                "v-124.8"
+            ]
+        ],
+        [
+            "rfid1:MOSI",
+            "esp:23",
+            "orange",
+            [
+                "h-28.8",
+                "v-172.8",
+                "h115.2",
+                "v-201.6"
+            ]
+        ],
+        [
+            "rfid1:MISO",
+            "esp:19",
+            "orange",
+            [
+                "h-19.2",
+                "v-172.8",
+                "h115.2",
+                "v-163.2"
+            ]
+        ],
+        [
+            "rfid1:SDA",
+            "esp:25",
+            "orange",
+            [
+                "h-48",
+                "v-288"
+            ]
+        ],
+        [
+            "rfid1:RST",
+            "esp:26",
+            "orange",
+            [
+                "h-86.4",
+                "v-336"
+            ]
+        ],
+        [
+            "oled1:GND",
+            "esp:GND.2",
+            "black",
+            [
+                "v0"
+            ]
+        ],
+        [
+            "oled1:VCC",
+            "esp:3V3",
+            "gold",
+            [
+                "v0"
+            ]
+        ],
+        [
+            "oled1:SDA",
+            "esp:21",
+            "cyan",
+            [
+                "v-144",
+                "h9.67"
+            ]
+        ],
+        [
+            "oled1:SCL",
+            "esp:22",
+            "cyan",
+            [
+                "v0"
+            ]
+        ]
+    ],
+    "dependencies": {}
+}
